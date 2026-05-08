@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Signup</title>
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      overflow: hidden;
+    }
+
+    .container{
+      width: 400px;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .icon{
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    h1{
+      color: white;
+      margin-bottom: 10px;
+      font-size: 30px;
+    }
+
+    p{
+      color: #dcdcdc;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    input{
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-size: 15px;
+    }
+
+    input::placeholder{
+      color: #ddd;
+    }
+
+    button{
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #7b2ff7;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover{
+      transform: translateY(-3px);
+      background: #6520d8;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .login{
+      display: inline-block;
+      margin-top: 20px;
+      color: #dcdcdc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .login:hover{
+      color: white;
+    }
+
+    .circle{
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .circle1{
+      width: 220px;
+      height: 220px;
+      top: -60px;
+      left: -60px;
+    }
+
+    .circle2{
+      width: 300px;
+      height: 300px;
+      bottom: -100px;
+      right: -100px;
+    }
+
+    .home-link{
+  display: inline-block;
+  margin-top: 10px;
+  color: #00c6ff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.home-link:hover{
+  color: white;
+}
+
+.error{
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  background: rgba(255, 65, 108, 0.2);
+  border: 1px solid #ff416c;
+  color: #ffb3c1;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="circle circle1"></div>
+  <div class="circle circle2"></div>
+
+  <div class="container">
+
+    <div class="icon">📝</div>
+
+    <h1>Create Account</h1>
+
+    <p>Signup to create your new account</p>
+
+    <% if(message){ %>
+
+  <div class="error">
+    <%= message %>
+  </div>
+
+<% } %>
+
+    <form method="POST">
+
+      <input 
+        type="text"
+        name="name" 
+        placeholder="Full Name"
+        required
+      />
+
+      <input 
+        type="email"
+        name="email" 
+        placeholder="Email"
+        required
+      />
+
+      <input 
+        type="password"
+        name="password" 
+        placeholder="Password"
+        required
+      />
+
+      <button>Signup</button>
+
+    </form>
+
+    <a href="/login" class="login">
+  Already have an account? Login
+</a>
+
+<br><br>
+
+<a href="/" class="home-link">
+  ← Back to Home
+</a>
+
+  </div>
+
+</body>
+</html>
